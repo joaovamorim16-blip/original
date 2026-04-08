@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copa do Mundo 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+body { background:#0a0a0a; color:#fff; font-family:'Barlow',sans-serif; overflow-x:hidden; }
+
+/* HEADER */
+header {
+  position:fixed; top:0; left:0; width:100%;
+  padding:18px 48px;
+  display:flex; justify-content:space-between; align-items:center;
+  background:linear-gradient(to bottom,rgba(0,0,0,0.75) 0%,transparent 100%);
+  z-index:100; transition:background 0.4s;
+}
+header.scrolled { background:rgba(5,5,5,0.96); backdrop-filter:blur(12px); }
+.logo { font-family:'Oswald',sans-serif; font-size:20px; font-weight:700; letter-spacing:2px; text-transform:uppercase; }
+nav { display:flex; gap:32px; }
+nav a { text-decoration:none; color:rgba(255,255,255,0.85); font-size:13px; font-weight:500; letter-spacing:1px; text-transform:uppercase; transition:color 0.25s; }
+nav a:hover { color:#fff; }
+.menu-btn { display:none; font-size:24px; cursor:pointer; }
+
+/* HERO */
+.hero { position:relative; width:100%; height:100vh; overflow:hidden; }
+
+.slide {
+  position:absolute; inset:0;
+  background-size:cover; background-position:center;
+  opacity:0; transition:opacity 0.9s ease, transform 1.2s ease;
+  transform:scale(1.04); z-index:0;
+  will-change: opacity, transform;
+}
+.slide.active { opacity:1; transform:scale(1); z-index:1; }
+
+/* SLIDE 1 — banner da Croácia */
+.slide-1 {
+  background-image: url("https://i.imgur.com/placeholder.jpg");
+  background-size: cover;
+  background-position: center top;
+}
+
+/* fallback: banner como <img> posicionada */
+.slide-1 .banner-img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: center top;
+  display: block;
+}
+
+.slide-2 { background-image:url("https://i.pinimg.com/1200x/1a/b3/f5/1ab3f541505caf5cd49b88053cff133d.jpg"); }
+.slide-3 { background-image:url("https://i.pinimg.com/1200x/36/8f/c0/368fc0f7c1ff59edc156728be14ac45c.jpg"); }
+
+.slide::after {
+  content:""; position:absolute; inset:0; z-index:1;
+  background:
+    linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.45) 30%, rgba(0,0,0,0.05) 60%, transparent 100%),
+    linear-gradient(to right, rgba(0,0,0,0.55) 0%, transparent 55%);
+}
+
+/* CONTEÚDO */
+.slide-content {
+  position:absolute; bottom:220px; left:52px; z-index:10;
+  max-width:580px; opacity:0; transform:translateY(28px);
+  transition:opacity 0.7s ease 0.35s, transform 0.7s ease 0.35s;
+}
+.slide.active .slide-content { opacity:1; transform:translateY(0); }
+
+.slide-tag {
+  display:inline-block; font-size:11px; font-weight:600;
+  letter-spacing:2.5px; text-transform:uppercase; color:#00c3ff;
+  margin-bottom:14px; border-left:3px solid #00c3ff; padding-left:10px;
+}
+.slide-content h2 {
+  font-family:'Oswald',sans-serif; font-size:clamp(30px,4.5vw,58px);
+  font-weight:700; line-height:1.05; text-transform:uppercase;
+  letter-spacing:1px; margin-bottom:14px; text-shadow:0 2px 20px rgba(0,0,0,0.5);
+}
+.slide-content p {
+  font-size:15px; font-weight:300; color:rgba(255,255,255,0.82);
+  line-height:1.6; margin-bottom:24px; max-width:420px;
+}
+.btn-slide {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:11px 26px; background:#00c3ff; color:#000;
+  font-family:'Barlow',sans-serif; font-size:13px; font-weight:700;
+  letter-spacing:1.5px; text-transform:uppercase; border:none; cursor:pointer;
+  transition:background 0.25s, transform 0.2s;
+  border-radius: 10px;
+}
+.btn-slide:hover { background:#fff; transform:translateX(3px); }
+.btn-slide::after { content:"→"; font-size:15px; }
+
+/* CONTADOR */
+.slide-counter {
+  position:absolute; bottom:175px; right:52px; z-index:20;
+  font-family:'Oswald',sans-serif; font-size:13px;
+  letter-spacing:2px; color:rgba(255,255,255,0.45); line-height:1;
+}
+.slide-counter span { font-size:30px; font-weight:700; color:#fff; display:block; margin-bottom:2px; }
+
+/* THUMBNAILS */
+.thumbnails {
+  position:absolute; bottom:0; left:0; right:0; z-index:20;
+  display:flex; height:130px;
+  border-top:1px solid rgba(255,255,255,0.1);
+  background:rgba(0,0,0,0.60); backdrop-filter:blur(14px);
+}
+.thumb {
+  flex:1; display:flex; align-items:center; gap:14px; padding:0 22px;
+  cursor:pointer; border-right:1px solid rgba(255,255,255,0.07);
+  border-bottom:3px solid transparent;
+  transition:background 0.25s, border-color 0.3s;
+  position:relative; overflow:hidden;
+}
+.thumb:last-child { border-right:none; }
+.thumb:hover { background:rgba(255,255,255,0.06); }
+.thumb.active { border-bottom-color:#00c3ff; background:rgba(0,195,255,0.07); }
+
+.thumb-img {
+  width:70px; height:46px; border-radius:3px;
+  background-size:cover; background-position:center;
+  flex-shrink:0; opacity:0.65; transition:opacity 0.3s;
+}
+.thumb.active .thumb-img, .thumb:hover .thumb-img { opacity:1; }
+
+/* Thumb 1 usa a imagem do banner como miniatura */
+.thumb-img-banner {
+  width:70px; height:46px; border-radius:3px;
+  overflow:hidden; flex-shrink:0; opacity:0.65; transition:opacity 0.3s;
+}
+.thumb-img-banner img {
+  width:100%; height:100%; object-fit:cover; object-position:center top;
+  display:block;
+}
+.thumb.active .thumb-img-banner,
+.thumb:hover .thumb-img-banner { opacity:1; }
+
+.thumb-info { flex:1; min-width:0; }
+
+.thumb-label {
+  font-size:10px; font-weight:600; letter-spacing:1.8px;
+  text-transform:uppercase; color:#00c3ff; margin-bottom:5px;
+  opacity:0; transition:opacity 0.3s;
+}
+.thumb.active .thumb-label { opacity:1; }
+
+.thumb-title {
+  font-family:'Oswald',sans-serif; font-size:14px; font-weight:600;
+  text-transform:uppercase; color:rgba(255,255,255,0.65);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  transition:color 0.25s;
+}
+.thumb.active .thumb-title, .thumb:hover .thumb-title { color:#fff; }
+
+.thumb-progress {
+  position:absolute; bottom:0; left:0;
+  height:3px; background:#00c3ff; width:0%;
+}
+
+/* RESPONSIVO */
+@media(max-width:768px){
+  header { padding:16px 20px; }
+  nav {
+    position:fixed; top:0; right:-100%; width:240px; height:100vh;
+    background:#0a0a0a; flex-direction:column;
+    padding:80px 28px 28px; gap:24px;
+    transition:right 0.35s ease; z-index:99;
+  }
+  nav.active { right:0; }
+  .menu-btn { display:block; z-index:101; }
+  .slide-content { bottom:165px; left:20px; max-width:calc(100% - 40px); }
+  .thumbnails { height:110px; }
+  .thumb { padding:0 12px; gap:10px; }
+  .thumb-img, .thumb-img-banner { width:48px; height:32px; }
+  .thumb-label { display:none; }
+  .thumb-title { font-size:11px; }
+  .slide-counter { right:20px; bottom:140px; }
+}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="logo">CP Croácia</div>
+  <nav id="menu">
+    <a href="#">Início</a>
+    <a href="#">Notícias</a>
+    <a href="#">Jogos</a>
+    <a href="#">Seleções</a>
+    <a href="#">Ingressos</a>
+  </nav>
+  <div class="menu-btn" onclick="toggleMenu()">☰</div>
+</header>
+
+<section class="hero" id="hero">
+
+  <!-- SLIDE 1 — banner Croatia 2026 -->
+  <div class="slide slide-1 active">
+    <img
+      class="banner-img"
+      src="img/banner.png"
+      alt="Croatia 2026 banner"
+    >
+    <div class="slide-content">
+      <span class="slide-tag">Destaque</span>
+      <h2>Futuro do futebol</h2>
+      <p>Novas gerações em destaque na maior competição do planeta. A Croácia está pronta.</p>
+      <button class="btn-slide">Ver mais</button>
+    </div>
+  </div>
+
+  <div class="slide slide-2">
+    <div class="slide-content">
+      <span class="slide-tag">Copa do Mundo 2026</span>
+      <h2>O maior espetáculo do esporte</h2>
+      <p>48 seleções, 3 países sede e uma única taça. Quem vai conquistar o troféu?</p>
+      <button class="btn-slide">Ver mais</button>
+    </div>
+  </div>
+
+  <div class="slide slide-3">
+    <div class="slide-content">
+      <span class="slide-tag">Torcida</span>
+      <h2>Paixão que nunca para</h2>
+      <p>Das arquibancadas ao coração de cada torcedor, a chama do futebol nunca se apaga.</p>
+      <button class="btn-slide">Ver mais</button>
+    </div>
+  </div>
+
+  <div class="slide-counter">
+    <span id="currentNum">01</span>/ 03
+  </div>
+
+  <div class="thumbnails">
+    <!-- Thumb 1 usa <img> do banner -->
+    <div class="thumb active" onclick="goTo(0)">
+      <div class="thumb-img-banner">
+        <img src="img/banner.png" alt="Croácia">
+      </div>
+      <div class="thumb-info">
+        <div class="thumb-label">Destaque</div>
+        <div class="thumb-title">Futuro do futebol</div>
+      </div>
+      <div class="thumb-progress" id="tp0"></div>
+    </div>
+    <div class="thumb" onclick="goTo(1)">
+      <div class="thumb-img" style="background-image:url('https://i.pinimg.com/1200x/1d/17/56/1d17565f257c1c8e9fd07e20be2dede8.jpg')"></div>
+      <div class="thumb-info">
+        <div class="thumb-label">Copa do Mundo 2026</div>
+        <div class="thumb-title">O maior espetáculo</div>
+      </div>
+      <div class="thumb-progress" id="tp1"></div>
+    </div>
+    <div class="thumb" onclick="goTo(2)">
+      <div class="thumb-img" style="background-image:url('https://i.pinimg.com/1200x/7f/9c/c4/7f9cc4dc320a447da29fade055d7d8d8.jpg')"></div>
+      <div class="thumb-info">
+        <div class="thumb-label">Torcida</div>
+        <div class="thumb-title">Paixão que nunca para</div>
+      </div>
+      <div class="thumb-progress" id="tp2"></div>
+    </div>
+</div>
+</section>
+
+<script>
+  const INTERVAL = 5000;
+  const slides  = document.querySelectorAll('.slide');
+  const thumbs  = document.querySelectorAll('.thumb');
+  const tps     = document.querySelectorAll('.thumb-progress');
+  const nums    = ['01','02','03'];
+  const header  = document.getElementById('header');
+  const heroEl  = document.getElementById('hero');
+  const numEl   = document.getElementById('currentNum');
+  let current   = 0;
+  let timer     = null;
+  let rafId     = null;
+  let startTime = null;
+  let paused    = false;
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    thumbs[current].classList.remove('active');
+    tps[current].style.width = '0%';
+    current = n;
+    slides[current].classList.add('active');
+    thumbs[current].classList.add('active');
+    numEl.textContent = nums[current];
+    if (!paused) resetTimer();
+  }
+
+  function next() { goTo((current + 1) % slides.length); }
+
+  function resetTimer() {
+    cancelAnimationFrame(rafId);
+    tps.forEach(tp => { tp.style.width = '0%'; });
+    startTime = performance.now();
+    const tp = tps[current];
+    function animate(ts) {
+      const pct = Math.min(((ts - startTime) / INTERVAL) * 100, 100);
+      tp.style.width = pct + '%';
+      if (pct >= 100) { next(); return; }
+      rafId = requestAnimationFrame(animate);
+    }
+    rafId = requestAnimationFrame(animate);
+  }
+
+  heroEl.addEventListener('mouseenter', () => {
+    paused = true; cancelAnimationFrame(rafId);
+  });
+  heroEl.addEventListener('mouseleave', () => {
+    paused = false; resetTimer();
+  });
+
+  let scrollTicking = false;
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      requestAnimationFrame(() => {
+        header.classList.toggle('scrolled', window.scrollY > 30);
+        scrollTicking = false;
+      });
+      scrollTicking = true;
+    }
+  });
+
+  function toggleMenu() { document.getElementById('menu').classList.toggle('active'); }
+
+  resetTimer();
+</script>
+</body>
+</html>

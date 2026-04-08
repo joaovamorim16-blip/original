@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cultura — Croácia 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --accent: #00c3ff;
+  --bg:     #0a0a0a;
+  --surface: rgba(255,255,255,0.04);
+  --border:  rgba(255,255,255,0.08);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:#fff; font-family:'Barlow',sans-serif; overflow-x:hidden; }
+
+/* ── HEADER ── */
+header {
+  position:fixed; top:0; left:0; width:100%;
+  padding:18px 52px;
+  display:flex; justify-content:space-between; align-items:center;
+  background:linear-gradient(to bottom,rgba(0,0,0,.75),transparent);
+  z-index:1000; transition:background .4s;
+}
+header.scrolled { background:rgba(5,5,5,.96); backdrop-filter:blur(14px); }
+.logo { font-family:'Oswald',sans-serif; font-size:18px; font-weight:700; letter-spacing:3px; text-transform:uppercase; }
+nav { display:flex; gap:32px; }
+nav a {
+  text-decoration:none; color:rgba(255,255,255,.75);
+  font-size:12px; font-weight:500; letter-spacing:1.5px; text-transform:uppercase;
+  transition:color .25s;
+}
+nav a:hover { color:var(--accent); }
+
+/* ── HERO ── */
+.hero {
+  height:100vh; position:relative;
+  display:flex; align-items:flex-end; overflow:hidden;
+}
+.hero::before {
+  content:""; position:absolute; inset:0;
+  background:url('https://www.croatia.eu/images/07-04/zg_0584.jpg') center/cover no-repeat;
+  animation:zoomOut 12s ease forwards;
+}
+@keyframes zoomOut {
+  from { transform:scale(1.08); }
+  to   { transform:scale(1); }
+}
+.hero::after {
+  content:""; position:absolute; inset:0;
+  background:
+    linear-gradient(to top,  rgba(10,10,10,1) 0%, rgba(10,10,10,.45) 35%, transparent 70%),
+    linear-gradient(to right, rgba(0,0,0,.55) 0%, transparent 60%);
+}
+.hero-content {
+  position:relative; z-index:2; padding:0 52px 60px; max-width:600px;
+  opacity:0; transform:translateY(28px);
+  animation:fadeUp .9s .3s forwards;
+}
+@keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+.hero-tag {
+  display:inline-block; font-size:10px; font-weight:600; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent);
+  border-left:3px solid var(--accent); padding-left:10px; margin-bottom:14px;
+}
+.hero-content h1 {
+  font-family:'Oswald',sans-serif; font-size:clamp(36px,6vw,72px);
+  font-weight:700; line-height:1.02; text-transform:uppercase; letter-spacing:1px;
+  text-shadow:0 2px 20px rgba(0,0,0,.5); margin-bottom:14px;
+}
+.hero-content p { font-size:15px; font-weight:300; color:rgba(255,255,255,.75); line-height:1.6; }
+
+/* ── INTRO ── */
+.intro {
+  padding:100px 52px 60px;
+  max-width:900px; margin:0 auto; text-align:center;
+}
+.intro .section-label {
+  display:inline-block; font-size:10px; font-weight:600; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent);
+  border-left:3px solid var(--accent); padding-left:10px; margin-bottom:16px;
+}
+.intro h2 {
+  font-family:'Oswald',sans-serif; font-size:clamp(24px,3vw,40px);
+  font-weight:600; text-transform:uppercase; letter-spacing:2px; margin-bottom:18px;
+}
+.intro p { font-size:15px; font-weight:300; color:rgba(255,255,255,.6); line-height:1.8; }
+
+/* ── TIMELINE ── */
+.tl-section { padding:60px 52px 100px; max-width:1200px; margin:0 auto; }
+.timeline { position:relative; }
+.timeline::before {
+  content:""; position:absolute; left:50%;
+  width:1px; height:100%; background:var(--border);
+}
+.timeline-item {
+  display:flex; justify-content:space-between; align-items:center;
+  gap:40px; margin:90px 0;
+}
+.timeline-item:nth-child(even) { flex-direction:row-reverse; }
+.timeline-content {
+  width:45%; padding:30px; border-radius:16px;
+  background:var(--surface); border:1px solid var(--border);
+  cursor:pointer; transition:.4s;
+}
+.timeline-content:hover,
+.timeline-content.active {
+  background:rgba(0,195,255,.06);
+  border-color:var(--accent);
+  box-shadow:0 0 30px rgba(0,195,255,.1);
+}
+.timeline-content h2 {
+  font-family:'Oswald',sans-serif; font-size:20px;
+  letter-spacing:1.5px; text-transform:uppercase; margin-bottom:12px;
+}
+.timeline-content p {
+  font-size:14px; font-weight:300; color:rgba(255,255,255,.65); line-height:1.75;
+}
+.tl-img {
+  width:45%; border-radius:16px; overflow:hidden;
+  aspect-ratio:16/10;
+}
+.tl-img img {
+  width:100%; height:100%; object-fit:cover; border-radius:16px;
+  display:block; transition:.5s;
+}
+.tl-img:hover img { transform:scale(1.04); }
+
+/* ── DANCE CARD ── */
+.extras { padding:0 52px 100px; max-width:1200px; margin:0 auto; }
+.extras h2 {
+  font-family:'Oswald',sans-serif; font-size:28px;
+  letter-spacing:2px; text-transform:uppercase; margin-bottom:30px;
+}
+.video-card {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:16px; overflow:hidden; max-width:300px;
+  padding:20px;
+}
+.video-card video {
+  width:100%; border-radius:10px; display:block;
+}
+.video-card p {
+  margin-top:14px; font-size:14px; font-weight:300;
+  color:rgba(255,255,255,.6); line-height:1.6;
+}
+
+/* ── FOOTER ── */
+footer {
+  text-align:center; padding:40px;
+  border-top:1px solid var(--border);
+  font-size:11px; letter-spacing:1.5px; text-transform:uppercase;
+  color:rgba(255,255,255,.25);
+}
+
+/* ── FADE SCROLL ── */
+.fade { opacity:0; transform:translateY(40px); transition:.8s ease; }
+.fade.show { opacity:1; transform:translateY(0); }
+
+@media(max-width:768px){
+  header { padding:16px 20px; }
+  .hero-content { padding:0 20px 40px; }
+  .intro, .tl-section, .extras { padding-left:20px; padding-right:20px; }
+  .timeline::before { left:0; }
+  .timeline-item,
+  .timeline-item:nth-child(even) { flex-direction:column; }
+  .timeline-content, .tl-img { width:100%; }
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="logo">CP Croácia</div>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="cultura.html" class="active">Cultura</a>
+    <a href="sede.html">Sede</a>
+    <a href="participações.html">Participações</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">Tradições</span>
+    <h1>Cultura Croata</h1>
+    <p>Descubra tradições, histórias e costumes de um povo único nos Bálcãs</p>
+  </div>
+</section>
+
+<!-- INTRO -->
+<div class="intro fade">
+  <span class="section-label">Sobre a cultura</span>
+  <h2>Identidade única</h2>
+  <p>A cultura da Croácia é muito rica e diversa, resultado de séculos de influências de diferentes impérios — Romano, Otomano e Austro-Húngaro. Isso faz com que o país tenha uma identidade cultural única, misturando elementos da Europa Central, Mediterrânea e dos Bálcãs.</p>
+</div>
+
+<!-- TIMELINE -->
+<div class="tl-section">
+  <div class="timeline">
+
+    <div class="timeline-item fade">
+      <div class="timeline-content" onclick="this.classList.toggle('active')">
+        <h2>🎶 Música</h2>
+        <p>A música croata combina tradições antigas e estilos modernos. O <em>klapa</em>, canto a cappella típico da Dalmácia, e a <em>tamburica</em>, instrumento de cordas, são destaques da música folclórica. Danças tradicionais como o <em>kolo</em> acompanham essas músicas, preservando costumes regionais.</p>
+      </div>
+      <div class="tl-img">
+        <img src="https://img.freepik.com/premium-photo/croatian-musicians-traditional-croatian-folk_1034910-9995.jpg" alt="Música Croata">
+      </div>
+    </div>
+
+    <div class="timeline-item fade">
+      <div class="timeline-content" onclick="this.classList.toggle('active')">
+        <h2>🍲 Gastronomia</h2>
+        <p>A culinária da Croácia é variada e saborosa, misturando influências do Mediterrâneo, Europa Central e Balcãs. No litoral predominam frutos do mar frescos e pratos como o <em>brudet</em>, enquanto no interior há carnes e ensopados como o <em>čevapčići</em>.</p>
+      </div>
+      <div class="tl-img">
+        <img src="https://www.sailing-holidays-in-croatia.com/website/var/tmp/image-thumbnails/0/6001/thumb__contentbig/Octopuss.jpeg" alt="Gastronomia Croata">
+      </div>
+    </div>
+
+    <div class="timeline-item fade">
+      <div class="timeline-content" onclick="this.classList.toggle('active')">
+        <h2>🎭 Festivais</h2>
+        <p>A Croácia realiza festivais animados que celebram sua cultura, música e gastronomia. Destacam-se o Carnaval de Rijeka, festas folclóricas, festivais de música e eventos gastronômicos que preservam tradições e reúnem comunidades.</p>
+      </div>
+      <div class="tl-img">
+        <img src="https://i.pinimg.com/1200x/85/6d/58/856d583175211b0409a654b00eabd224.jpg" alt="Festivais Croatas">
+      </div>
+    </div>
+
+    <div class="timeline-item fade">
+      <div class="timeline-content" onclick="this.classList.toggle('active')">
+        <h2>🗣️ Idioma</h2>
+        <p>O idioma oficial da Croácia é o croata, escrito no alfabeto latino. Possui variedades regionais, mas o padrão é compreendido em todo o país. A língua é parte essencial da identidade cultural e é complementada pelo inglês e alemão em áreas turísticas.</p>
+      </div>
+      <div class="tl-img">
+        <img src="https://i.pinimg.com/1200x/be/54/ab/be54ab8abb160bca50a681b445148abf.jpg" alt="Idioma Croata">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- DANÇA / VÍDEO -->
+<div class="extras fade">
+  <h2>💃 Dança Tradicional</h2>
+  <div class="video-card">
+    <video src="img/vdo.mp4" controls></video>
+    <p>Na Croácia, a dança típica é o <em>kolo</em> — feita em grupo, com passos rápidos ao ritmo da música tradicional, celebrando a identidade cultural do povo croata.</p>
+  </div>
+</div>
+
+<footer>© 2026 · Cultura da Croácia</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+}, { threshold: 0.15 });
+document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+
+window.addEventListener('scroll', () => {
+  document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 30);
+});
+</script>
+</body>
+</html>

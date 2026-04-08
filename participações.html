@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Participações — Croácia 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --accent: #00c3ff;
+  --red:    #e03030;
+  --bg:     #0a0a0a;
+  --surface: rgba(255,255,255,0.04);
+  --border:  rgba(255,255,255,0.08);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:#fff; font-family:'Barlow',sans-serif; overflow-x:hidden; }
+
+/* ── HEADER ── */
+header {
+  position:fixed; top:0; left:0; width:100%;
+  padding:18px 52px;
+  display:flex; justify-content:space-between; align-items:center;
+  background:linear-gradient(to bottom,rgba(0,0,0,.75),transparent);
+  z-index:1000; transition:background .4s;
+}
+header.scrolled { background:rgba(5,5,5,.96); backdrop-filter:blur(14px); }
+.logo { font-family:'Oswald',sans-serif; font-size:18px; font-weight:700; letter-spacing:3px; text-transform:uppercase; }
+nav { display:flex; gap:32px; }
+nav a {
+  text-decoration:none; color:rgba(255,255,255,.75);
+  font-size:12px; font-weight:500; letter-spacing:1.5px; text-transform:uppercase;
+  transition:color .25s;
+}
+nav a:hover { color:var(--accent); }
+
+/* ── HERO ── */
+.hero {
+  height:100vh; position:relative;
+  display:flex; align-items:flex-end; overflow:hidden;
+}
+.hero img.bg {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  animation:zoomOut 12s ease forwards;
+}
+@keyframes zoomOut { from{transform:scale(1.08);} to{transform:scale(1);} }
+.hero::after {
+  content:""; position:absolute; inset:0;
+  background:
+    linear-gradient(to top,  rgba(10,10,10,1) 0%, rgba(10,10,10,.45) 35%, transparent 70%),
+    linear-gradient(to right, rgba(0,0,0,.55) 0%, transparent 60%);
+}
+.hero-content {
+  position:relative; z-index:2; padding:0 52px 60px; max-width:600px;
+  opacity:0; transform:translateY(28px);
+  animation:fadeUp .9s .3s forwards;
+}
+@keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+.hero-tag {
+  display:inline-block; font-size:10px; font-weight:600; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent);
+  border-left:3px solid var(--accent); padding-left:10px; margin-bottom:14px;
+}
+.hero-content h1 {
+  font-family:'Oswald',sans-serif; font-size:clamp(36px,6vw,72px);
+  font-weight:700; line-height:1.02; text-transform:uppercase; letter-spacing:1px;
+  text-shadow:0 2px 20px rgba(0,0,0,.5); margin-bottom:14px;
+}
+.hero-content p { font-size:15px; font-weight:300; color:rgba(255,255,255,.75); line-height:1.6; }
+
+/* ── RESUMO ── */
+.intro {
+  padding:100px 52px 60px; max-width:900px; margin:0 auto; text-align:center;
+}
+.intro .section-label {
+  display:inline-block; font-size:10px; font-weight:600; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent);
+  border-left:3px solid var(--accent); padding-left:10px; margin-bottom:16px;
+}
+.intro h2 {
+  font-family:'Oswald',sans-serif; font-size:clamp(22px,3vw,38px);
+  font-weight:600; text-transform:uppercase; letter-spacing:2px; margin-bottom:18px;
+}
+.intro p { font-size:15px; font-weight:300; color:rgba(255,255,255,.6); line-height:1.8; }
+
+/* ── TIMELINE ── */
+.tl-section { padding:40px 52px 80px; max-width:1200px; margin:0 auto; }
+.timeline { position:relative; }
+.timeline::before {
+  content:""; position:absolute; left:50%;
+  width:1px; height:100%; background:var(--border);
+}
+.timeline-item {
+  display:flex; justify-content:space-between; align-items:center;
+  gap:40px; margin:80px 0;
+}
+.timeline-item:nth-child(even) { flex-direction:row-reverse; }
+
+/* card de copa */
+.copa-card {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:16px; padding:32px; width:45%;
+  transition:.4s;
+}
+.copa-card:hover {
+  border-color:var(--accent);
+  box-shadow:0 0 30px rgba(0,195,255,.1);
+  background:rgba(0,195,255,.05);
+}
+.copa-card .year {
+  font-family:'Oswald',sans-serif; font-size:48px; font-weight:700;
+  color:var(--accent); margin-bottom:10px; line-height:1;
+}
+.copa-card h3 {
+  font-family:'Oswald',sans-serif; font-size:16px;
+  letter-spacing:1.5px; text-transform:uppercase;
+  margin-bottom:12px; color:rgba(255,255,255,.5);
+}
+.copa-card p { font-size:14px; font-weight:300; color:rgba(255,255,255,.65); line-height:1.75; }
+
+.tl-img { width:45%; border-radius:16px; overflow:hidden; aspect-ratio:16/10; }
+.tl-img img { width:100%; height:100%; object-fit:cover; border-radius:16px; display:block; transition:.5s; }
+.tl-img:hover img { transform:scale(1.04); }
+
+/* ── QUIZ ── */
+.quiz-section { padding:0 52px 100px; max-width:700px; margin:0 auto; }
+.quiz-section h2 {
+  font-family:'Oswald',sans-serif; font-size:28px;
+  letter-spacing:2px; text-transform:uppercase; margin-bottom:30px; text-align:center;
+}
+.quiz-box {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:20px; padding:40px; text-align:center;
+}
+.quiz-box h3 {
+  font-family:'Barlow',sans-serif; font-size:17px; font-weight:500;
+  min-height:52px; margin-bottom:24px; line-height:1.5;
+}
+.ans-btn {
+  display:block; width:100%; margin:10px 0; padding:13px;
+  border:1px solid var(--border); background:transparent;
+  color:#fff; border-radius:10px;
+  font-family:'Barlow',sans-serif; font-size:14px; font-weight:400;
+  cursor:pointer; transition:.25s; text-align:left; padding-left:16px;
+}
+.ans-btn:hover { border-color:var(--accent); background:rgba(0,195,255,.07); }
+.ans-btn.correct { border-color:#22c55e; background:rgba(34,197,94,.12); }
+.ans-btn.wrong   { border-color:var(--red); background:rgba(224,48,48,.1); }
+#quiz-result { margin-top:14px; font-size:15px; min-height:22px; letter-spacing:.5px; }
+
+.quiz-end { text-align:center; }
+.quiz-end h2 { font-family:'Oswald',sans-serif; font-size:28px; margin-bottom:12px; }
+.quiz-end p  { font-size:16px; font-weight:300; color:rgba(255,255,255,.7); margin-bottom:24px; }
+.restart-btn {
+  padding:12px 30px; background:var(--accent); color:#000;
+  font-family:'Barlow',sans-serif; font-size:12px; font-weight:700;
+  letter-spacing:1.5px; text-transform:uppercase;
+  border:none; border-radius:8px; cursor:pointer; transition:.25s;
+}
+.restart-btn:hover { background:#fff; }
+
+/* ── FOOTER ── */
+footer {
+  text-align:center; padding:40px;
+  border-top:1px solid var(--border);
+  font-size:11px; letter-spacing:1.5px; text-transform:uppercase;
+  color:rgba(255,255,255,.25);
+}
+
+/* ── FADE ── */
+.fade { opacity:0; transform:translateY(40px); transition:.8s ease; }
+.fade.show { opacity:1; transform:translateY(0); }
+
+@media(max-width:768px){
+  header { padding:16px 20px; }
+  .hero-content, .intro, .tl-section, .quiz-section { padding-left:20px; padding-right:20px; }
+  .timeline::before { left:0; }
+  .timeline-item,
+  .timeline-item:nth-child(even) { flex-direction:column; }
+  .copa-card, .tl-img { width:100%; }
+}
+/* LINK ÁLBUM */
+.link-album{
+display:inline-block;
+margin-top:20px;
+padding:14px 32px;
+background:#ff0000;
+color:white;
+text-decoration:none;
+border-radius:30px;
+font-weight:700;
+font-size:1rem;
+letter-spacing:1px;
+transition:.3s;
+box-shadow:0 4px 15px rgba(255,0,0,0.4);
+}
+.link-album:hover{
+background:#cc0000;
+transform:translateY(-3px);
+box-shadow:0 8px 20px rgba(255,0,0,0.5);
+}
+
+/* ANIMAÇÃO */
+.fade{opacity:0;transform:translateY(60px);transition:1s}
+.fade.show{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="logo">CP Croácia</div>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="cultura.html">Cultura</a>
+    <a href="sede.html">Sede</a>
+    <a href="partipações.html" class="active">Participações</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <img class="bg" src="https://imagens.ebc.com.br/qy6dXA7F4JfRj-pinoNNXFmPYbw=/1170x700/smart/https://agenciabrasil.ebc.com.br/sites/default/files/thumbnails/image/2018-06-16t203440z_1618626914.jpg?itok=i3MPXNRK" alt="Croácia na Copa">
+  <div class="hero-content">
+    <span class="hero-tag">História</span>
+    <h1>Croácia na Copa</h1>
+    <p>Conquistas e campanhas históricas de uma das seleções mais competitivas do mundo</p>
+  </div>
+</section>
+
+<!-- RESUMO -->
+<div class="intro fade">
+  <span class="section-label">Resumo</span>
+  <h2>Uma história de superação</h2>
+  <p>A Croácia é uma seleção relativamente jovem na história das Copas do Mundo, tendo se tornado independente na década de 1990. Mesmo assim, rapidamente se destacou no cenário internacional com campanhas marcantes. Hoje é reconhecida como uma das mais competitivas do mundo, mostrando consistência e talento em cada participação.</p>
+</div>
+
+<!-- TIMELINE -->
+<div class="tl-section">
+  <div class="timeline">
+
+    <div class="timeline-item fade">
+      <div class="copa-card">
+        <div class="year">1998</div>
+        <h3>🥉 3º Lugar</h3>
+        <p>Estreia histórica. A Croácia surpreendeu o mundo conquistando o 3º lugar na Copa da França, liderada por Davor Šuker, artilheiro do torneio com 6 gols.</p>
+      </div>
+      <div class="tl-img">
+        <img src="https://s2-ge.glbimg.com/oqFRI6JmgTwkUWN5VADVshX_LjU=/0x0:3072x2016/984x0/smart/filters:strip_icc()/s.glbimg.com/es/ge/f/original/2018/06/29/gettyimages-1637071.jpg" alt="Copa 1998">
+      </div>
+    </div>
+
+    <div class="timeline-item fade">
+      <div class="copa-card">
+        <div class="year">2018</div>
+        <h3>🥈 Vice-campeão</h3>
+        <p>Melhor campanha da história. A seleção chegou à sua primeira final da Copa do Mundo, na Rússia. Luka Modrić foi eleito o melhor jogador do torneio.</p>
+      </div>
+      <div class="tl-img">
+        <img src="https://s2-ge.glbimg.com/iWvqav2m5BZakSf45C05uZ0clW4=/0x0:3295x2091/924x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2018/A/P/VAoccpTyKKJ1B5BnIVkw/2018-07-07t181223z-1956261003-rc13cc46d4e0-rtrmadp-3-soccer-worldcup-rus-cro.jpg" alt="Copa 2018">
+      </div>
+    </div>
+
+    <div class="timeline-item fade">
+      <div class="copa-card">
+        <div class="year">2022</div>
+        <h3>🥉 3º Lugar</h3>
+        <p>A Croácia confirmou sua força no Qatar, conquistando novamente o 3º lugar. Uma prova de que a seleção segue entre as maiores potências do futebol mundial.</p>
+      </div>
+      <div class="tl-img">
+        <img src="https://s2-ge.glbimg.com/z9wF45BLK8dLHHh0Pm004DHsZtk=/0x0:2806x1747/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2022/k/A/I8ZPrTTLeIkxcbL5zFzg/2022-12-17t171839z-1428284414-up1eich1c31r0-rtrmadp-3-soccer-worldcup-cro-mar-report.jpg" alt="Copa 2022">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div class="quiz-section fade">
+  <h2>🇭🇷 Quiz da Croácia</h2>
+  <div class="quiz-box" id="quiz-box">
+    <h3 id="pergunta"></h3>
+    <div id="respostas"></div>
+    <p id="quiz-result"></p>
+  </div>
+</div>
+
+<!-- ÁLBUM -->
+<section id="album-cta">
+    <div class="album-banner">
+      <div class="album-glow"></div>
+      <div class="album-content">
+        <span class="album-badge">🎴 Álbum Oficial</span>
+        <h2>Conheça os Jogadores da Croácia</h2>
+        <p>Explore o álbum completo com os craques que escreveram a história da seleção croata nas Copas do Mundo.</p>
+        <a href="Untitled-1.html" class="btn-album">Ver Álbum Completo →</a>
+      </div>
+      <div class="album-cards-preview">
+        <div class="preview-card" style="transform:rotate(-8deg) translateY(10px)"></div>
+        <div class="preview-card" style="transform:rotate(-3deg) translateY(4px)"></div>
+        <div class="preview-card" style="transform:rotate(3deg) translateY(4px)"></div>
+        <div class="preview-card" style="transform:rotate(8deg) translateY(10px)"></div>
+      </div>
+    </div>
+  </section>
+<footer>© 2026 · Croácia na Copa do Mundo</footer>
+
+<script>
+const perguntas = [
+  { p:"Em que ano a Croácia ficou em 3º lugar pela primeira vez?",        r:["1994","1998","2002","2006"],           c:1 },
+  { p:"Quem foi o maior destaque da Copa de 2018?",                        r:["Messi","Cristiano Ronaldo","Luka Modrić","Neymar"], c:2 },
+  { p:"Qual país venceu a Croácia na final de 2018?",                      r:["Brasil","França","Alemanha","Argentina"], c:1 },
+  { p:"Quantas vezes a Croácia chegou entre os 3 primeiros?",              r:["1","2","3","4"],                         c:2 },
+  { p:"Qual é a capital da Croácia?",                                      r:["Zagreb","Split","Dubrovnik","Zadar"],    c:0 },
+  { p:"A Croácia se tornou independente em qual década?",                  r:["1980","1990","2000","1970"],             c:1 },
+  { p:"Qual é a cor principal do uniforme da Croácia?",                    r:["Azul","Verde","Vermelho","Preto"],       c:2 },
+];
+
+let atual = 0, pontos = 0, bloqueado = false;
+
+function carregar() {
+  const q = perguntas[atual];
+  document.getElementById('pergunta').textContent = q.p;
+  const div = document.getElementById('respostas');
+  div.innerHTML = '';
+  q.r.forEach((r, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'ans-btn';
+    btn.textContent = r;
+    btn.onclick = () => responder(i, btn);
+    div.appendChild(btn);
+  });
+  document.getElementById('quiz-result').textContent = '';
+  bloqueado = false;
+}
+
+function responder(i, btn) {
+  if (bloqueado) return;
+  bloqueado = true;
+  const c = perguntas[atual].c;
+  const btns = document.querySelectorAll('.ans-btn');
+
+  if (i === c) {
+    btn.classList.add('correct');
+    document.getElementById('quiz-result').innerHTML = '✅ Correto!';
+    pontos++;
+  } else {
+    btn.classList.add('wrong');
+    btns[c].classList.add('correct');
+    document.getElementById('quiz-result').innerHTML = '❌ Errado!';
+  }
+
+  setTimeout(() => {
+    atual++;
+    if (atual < perguntas.length) {
+      carregar();
+    } else {
+      const pct = Math.round((pontos / perguntas.length) * 100);
+      document.getElementById('quiz-box').innerHTML = `
+        <div class="quiz-end">
+          <h2>Fim do Quiz!</h2>
+          <p>Você acertou <strong style="color:var(--accent)">${pontos}</strong> de ${perguntas.length} — ${pct}%</p>
+          <button class="restart-btn" onclick="reiniciar()">Jogar novamente</button>
+        </div>`;
+    }
+  }, 1200);
+}
+
+function reiniciar() {
+  atual = 0; pontos = 0;
+  document.getElementById('quiz-box').innerHTML = `
+    <h3 id="pergunta"></h3>
+    <div id="respostas"></div>
+    <p id="quiz-result"></p>`;
+  carregar();
+}
+
+carregar();
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+
+window.addEventListener('scroll', () => {
+  document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 30);
+});
+
+
+
+</script>
+<style>
+    #album-cta {
+      padding: 80px 40px;
+    }
+    
+    .album-banner {
+      position: relative;
+      max-width: 900px;
+      margin: auto;
+      background: linear-gradient(135deg, #1a0000 0%, #3d0000 40%, #1a0000 100%);
+      border: 1px solid rgba(255,0,0,0.3);
+      border-radius: 30px;
+      padding: 60px 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(255,0,0,0.2), 0 20px 60px rgba(0,0,0,0.6);
+    }
+    
+    .album-glow {
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255,0,0,0.25) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    
+    .album-content {
+      flex: 1;
+      z-index: 1;
+    }
+    
+    .album-badge {
+      display: inline-block;
+      background: rgba(255,0,0,0.15);
+      border: 1px solid rgba(255,0,0,0.4);
+      color: #ff6666;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+    
+    .album-content h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+    
+    .album-content p {
+      color: rgba(255,255,255,0.65);
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      max-width: 420px;
+    }
+    
+    .btn-album {
+      display: inline-block;
+      padding: 16px 36px;
+      background: #ff0000;
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+      transition: .3s;
+      box-shadow: 0 6px 25px rgba(255,0,0,0.45);
+    }
+    
+    .btn-album:hover {
+      background: #cc0000;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 30px rgba(255,0,0,0.55);
+    }
+    
+    .album-cards-preview {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+    
+    .preview-card {
+      width: 60px;
+      height: 90px;
+      background: linear-gradient(145deg, #2a2a2a, #111);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+      transition: .3s;
+    }
+    
+    .album-banner:hover .preview-card {
+      transform: translateY(-10px) !important;
+    }
+    
+    @media (max-width: 650px) {
+      .album-banner { flex-direction: column; text-align: center; padding: 40px 25px; }
+      .album-content p { max-width: 100%; }
+      .album-cards-preview { justify-content: center; }
+    }
+</style>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Álbum — Croácia 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+    :root {
+  --accent: #00c3ff;
+  --red:    #e03030;
+  --bg:     #0a0a0a;
+  --surface: rgba(255,255,255,0.04);
+  --border:  rgba(255,255,255,0.08);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+body { background: var(--bg); color:#fff; font-family:'Barlow',sans-serif; overflow-x:hidden; }
+/* ── ALBUM SECTION ── */
+.album-section {
+  padding:80px 52px;
+  max-width:1200px; margin:0 auto;
+}
+.section-label {
+  font-size:10px; font-weight:600; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent);
+  border-left:3px solid var(--accent); padding-left:10px;
+  margin-bottom:16px; display:inline-block;
+}
+.section-label + h2 {
+  font-family:'Oswald',sans-serif; font-size:32px; font-weight:600;
+  text-transform:uppercase; letter-spacing:2px; margin-bottom:8px;
+}
+.section-sub {
+  font-size:14px; font-weight:300; color:rgba(255,255,255,.5);
+  margin-bottom:50px;
+}
+/* ── GRID ── */
+.cards-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(240px,1fr));
+  gap:18px;
+}
+/* ── CARD ── */
+.card {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:16px; overflow:hidden;
+  cursor:pointer; transition:.35s;
+  opacity:0; transform:translateY(30px);
+  animation:rise .6s forwards;
+}
+.card:hover {
+  border-color:var(--accent);
+  box-shadow:0 0 25px rgba(0,195,255,.15);
+  transform:translateY(-6px);
+}
+.card.star {
+  border-color:rgba(0,195,255,.3);
+  box-shadow:0 0 12px rgba(0,195,255,.08);
+}
+.card img {
+  width:100%; height:220px; object-fit:cover; object-position:top 20%;
+  display:block; transition:.5s;
+}
+.card:hover img { transform:scale(1.05); }
+.card-body { padding:14px 16px 16px; }
+.card-body h3 {
+  font-family:'Oswald',sans-serif; font-size:15px;
+  letter-spacing:1px; text-transform:uppercase; margin-bottom:3px;
+}
+.card-body p { font-size:12px; font-weight:300; color:rgba(255,255,255,.45); }
+.card-badge {
+  display:inline-block; margin-top:8px;
+  font-size:9px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--accent); border:1px solid var(--accent);
+  padding:3px 8px; border-radius:4px;
+}
+
+@keyframes rise {
+  to { opacity:1; transform:translateY(0); }
+}
+/* ── MODAL ── */
+.modal {
+  position:fixed; inset:0; z-index:2000;
+  display:none; justify-content:center; align-items:center;
+  background:rgba(0,0,0,.75); backdrop-filter:blur(12px);
+}
+.modal.open { display:flex; }
+.modal-box {
+  background:#111; border:1px solid rgba(0,195,255,.25);
+  border-radius:20px; padding:36px; width:340px; text-align:center;
+  box-shadow:0 0 40px rgba(0,195,255,.1);
+  animation:popIn .35s ease;
+}
+.modal-box img {
+  width:100%; height:180px; object-fit:cover; object-position:top;
+  border-radius:10px; margin-bottom:16px; display:block;
+}
+.modal-box h2 {
+  font-family:'Oswald',sans-serif; font-size:22px;
+  letter-spacing:1.5px; text-transform:uppercase; margin-bottom:10px;
+}
+.modal-box p { font-size:14px; font-weight:300; color:rgba(255,255,255,.7); line-height:1.7; }
+.modal-close {
+  margin-top:20px; display:inline-block;
+  font-size:11px; letter-spacing:1.5px; text-transform:uppercase;
+  color:var(--accent); cursor:pointer; border:1px solid var(--accent);
+  padding:8px 22px; border-radius:6px; transition:.2s;
+}
+.modal-close:hover { background:var(--accent); color:#000; }
+
+@keyframes popIn {
+  from { transform:scale(.8); opacity:0; }
+  to   { transform:scale(1);  opacity:1; }
+}
+</style>
+</head>
+<body>
+<!-- ALBUM -->
+<div class="album-section">
+    <span class="section-label">Elenco</span>
+    <h2>Jogadores</h2>
+    <p class="section-sub">Clique em um jogador para ver mais informações</p>
+  
+    <div class="cards-grid">
+  
+      <div class="card star" onclick="abrir('modric')" style="animation-delay:.05s">
+        <img src="https://editorial01.shutterstock.com/preview/13671607bx/01042124/Shutterstock_13671607bx.jpg" alt="Luka Modric">
+        <div class="card-body">
+          <h3>Luka Modric</h3>
+          <p>Camisa 10 · Meio-campista</p>
+          <span class="card-badge">⭐ Destaque</span>
+        </div>
+      </div>
+  
+      <div class="card" onclick="abrir('budimir')" style="animation-delay:.10s">
+        <img src="https://media.sudouest.fr/17553074/1000x500/20231121220307-79146512.jpg?v=1700643024" alt="Ante Budimir">
+        <div class="card-body"><h3>Ante Budimir</h3><p>Atacante</p></div>
+      </div>
+  
+      <div class="card star" onclick="abrir('perisic')" style="animation-delay:.15s">
+        <img src="https://cdn.mos.cms.futurecdn.net/ZU8nBETRTwv6jW4Gi7VXeV-1200-80.jpg" alt="Ivan Perisic">
+        <div class="card-body">
+          <h3>Ivan Perisic</h3><p>Extremo</p>
+          <span class="card-badge">⭐ Destaque</span>
+        </div>
+      </div>
+  
+      <div class="card" onclick="abrir('kramaric')" style="animation-delay:.20s">
+        <img src="https://phantom-marca.unidadeditorial.es/4a880fd43da5259eb46bec0726f2d3a0/resize/1200/f/jpg/assets/multimedia/imagenes/2022/11/27/16695708891481.jpg" alt="Andrej Kramaric">
+        <div class="card-body"><h3>Andrej Kramaric</h3><p>Atacante</p></div>
+      </div>
+  
+      <div class="card star" onclick="abrir('livakovic')" style="animation-delay:.25s">
+        <img src="https://imgrosetta.mynet.com.tr/file/17541794/640xauto.jpg" alt="Dominik Livakovic">
+        <div class="card-body">
+          <h3>Dominik Livakovic</h3><p>Goleiro</p>
+          <span class="card-badge">⭐ Destaque</span>
+        </div>
+      </div>
+  
+      <div class="card" onclick="abrir('pasalic')" style="animation-delay:.30s">
+        <img src="https://editorial01.shutterstock.com/preview-440/13671915ax/cc9af598/Shutterstock_13671915ax.jpg" alt="Mario Pasalic">
+        <div class="card-body"><h3>Mario Pasalic</h3><p>Meio-campista</p></div>
+      </div>
+  
+      <div class="card star" onclick="abrir('caleta')" style="animation-delay:.35s">
+        <img src="https://image.news.livedoor.com/newsimage/stf/2/8/284fe_1638_0e870ab5_cab1a0f5.jpg" alt="Duje Caleta-Car">
+        <div class="card-body">
+          <h3>Duje Caleta-Car</h3><p>Zagueiro</p>
+          <span class="card-badge">⭐ Destaque</span>
+        </div>
+      </div>
+  
+      <div class="card" onclick="abrir('vlasic')" style="animation-delay:.40s">
+        <img src="https://www.diez.hn/binrepository/1200x675/0c0/0d0/none/3014757/VGJF/croacia-7_3166696_20221208144700.jpg" alt="Nikola Vlasic">
+        <div class="card-body"><h3>Nikola Vlasic</h3><p>Meia</p>
+        <span class="card-badge">⭐ Destaque</span>
+      </div>
+     </div>
+      <div class="card star" onclick="abrir('moro')" style="animation-delay:.45s">
+        <img src="https://i.pinimg.com/1200x/9d/8a/1e/9d8a1e4da507a51c77554dbf927da548.jpg" alt="Nikola Moro">
+        <div class="card-body">
+          <h3>Nikola Moro</h3><p>Volante</p>
+          <span class="card-badge">⭐ Destaque</span>
+        </div>
+      </div>
+  
+      <div class="card" onclick="abrir('erlic')" style="animation-delay:.50s">
+        <img src="https://sportsmanbiography.com/wp-content/uploads/2022/12/Martin-Erlic-In-Croatia.jpg" alt="Martin Erlic">
+        <div class="card-body"><h3>Martin Erlic</h3><p>Zagueiro</p></div>
+      </div>
+  
+      <div class="card star" onclick="abrir('jakic')" style="animation-delay:.55s">
+        <img src="https://cdn.bongdaplus.vn/Assets/Media/2022/11/23/26/Jakic.jpg" alt="Kristijan Jakic">
+        <div class="card-body">
+          <h3>Kristijan Jakic</h3><p>Volante</p>
+          
+        </div>
+      </div>
+  
+      <div class="card" onclick="abrir('pongracic')" style="animation-delay:.60s">
+        <img src="https://www.goal.pl/wp-content/uploads/2024/07/Marin-Pongracic.jpg" alt="Marin Pongracic">
+        <div class="card-body"><h3>Marin Pongracic</h3><p>Zagueiro</p></div>
+      </div>
+  
+    </div>
+  </div>
+  <!-- MODAL -->
+<div class="modal" id="modal" onclick="fechar(event)">
+    <div class="modal-box" id="modal-box"></div>
+  </div>
+<script>
+    const jogadores = {
+      modric:    { nome:"Luka Modric",      pos:"Meio-campista · Camisa 10", info:"Bola de Ouro 2018, capitão e alma da seleção croata. Um dos maiores jogadores de sua geração.", img:"https://editorial01.shutterstock.com/preview/13671607bx/01042124/Shutterstock_13671607bx.jpg" },
+      budimir:   { nome:"Ante Budimir",     pos:"Atacante",                  info:"Forte fisicamente e referência no ataque. Goleador consistente pela seleção.", img:"https://media.sudouest.fr/17553074/1000x500/20231121220307-79146512.jpg?v=1700643024" },
+      perisic:   { nome:"Ivan Perisic",     pos:"Extremo",                   info:"Extremo veloz e decisivo. Marcou gols importantes nas Copas de 2018 e 2022.", img:"https://cdn.mos.cms.futurecdn.net/ZU8nBETRTwv6jW4Gi7VXeV-1200-80.jpg" },
+      kramaric:  { nome:"Andrej Kramaric",  pos:"Atacante",                  info:"Atacante técnico e goleador constante da seleção croata.", img:"https://phantom-marca.unidadeditorial.es/4a880fd43da5259eb46bec0726f2d3a0/resize/1200/f/jpg/assets/multimedia/imagenes/2022/11/27/16695708891481.jpg" },
+      livakovic: { nome:"Dominik Livakovic",pos:"Goleiro",                   info:"Herói das penalidades na Copa 2022. Um dos melhores goleiros do mundo.", img:"https://imgrosetta.mynet.com.tr/file/17541794/640xauto.jpg" },
+      pasalic:   { nome:"Mario Pasalic",    pos:"Meio-campista ofensivo",    info:"Bom finalizador de fora da área, habilidoso e criativo.", img:"https://editorial01.shutterstock.com/preview-440/13671915ax/cc9af598/Shutterstock_13671915ax.jpg" },
+      caleta:    { nome:"Duje Caleta-Car",  pos:"Zagueiro",                  info:"Forte no jogo aéreo e seguro na marcação. Pilar da defesa croata.", img:"https://image.news.livedoor.com/newsimage/stf/2/8/284fe_1638_0e870ab5_cab1a0f5.jpg" },
+      vlasic:    { nome:"Nikola Vlasic",    pos:"Meia",                      info:"Meia ofensivo com chute potente de fora da área.", img:"https://www.diez.hn/binrepository/1200x675/0c0/0d0/none/3014757/VGJF/croacia-7_3166696_20221208144700.jpg" },
+      moro:      { nome:"Nikola Moro",      pos:"Volante",                   info:"Volante disciplinado, forte na marcação e inteligente na saída de bola.", img:"https://i.pinimg.com/1200x/9d/8a/1e/9d8a1e4da507a51c77554dbf927da548.jpg" },
+      erlic:     { nome:"Martin Erlic",     pos:"Zagueiro",                  info:"Jovem e promissor, ganhou espaço na seleção com suas atuações consistentes.", img:"https://sportsmanbiography.com/wp-content/uploads/2022/12/Martin-Erlic-In-Croatia.jpg" },
+      jakic:     { nome:"Kristijan Jakic",  pos:"Volante",                   info:"Volante combativo que protege a defesa com eficiência.", img:"https://cdn.bongdaplus.vn/Assets/Media/2022/11/23/26/Jakic.jpg" },
+      pongracic: { nome:"Marin Pongracic",  pos:"Zagueiro",                  info:"Zagueiro técnico com excelente posicionamento e leitura de jogo.", img:"https://www.goal.pl/wp-content/uploads/2024/07/Marin-Pongracic.jpg" }
+    };
+    
+    function abrir(id) {
+      const j = jogadores[id];
+      document.getElementById('modal-box').innerHTML = `
+        <img src="${j.img}" alt="${j.nome}">
+        <h2>${j.nome}</h2>
+        <p style="font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;">${j.pos}</p>
+        <p>${j.info}</p>
+        <div class="modal-close" onclick="fechar()">Fechar</div>
+      `;
+      document.getElementById('modal').classList.add('open');
+    }
+    function fechar(e) {
+      if (!e || e.target.id === 'modal') {
+        document.getElementById('modal').classList.remove('open');
+      }
+    }
+    document.addEventListener('keydown', e => { if(e.key==='Escape') fechar(); });
+    
+    window.addEventListener('scroll', () => {
+      document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 30);
+    });
+    </script>

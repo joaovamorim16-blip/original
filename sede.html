@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sede — Croácia 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --accent: #00c3ff;
+  --bg:     #0a0a0a;
+  --surface: rgba(255,255,255,0.04);
+  --border:  rgba(255,255,255,0.08);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:#fff; font-family:'Barlow',sans-serif; overflow-x:hidden; }
+
+/* ── HEADER ── */
+header {
+  position:fixed; top:0; left:0; width:100%;
+  padding:18px 52px;
+  display:flex; justify-content:space-between; align-items:center;
+  background:linear-gradient(to bottom,rgba(0,0,0,.75),transparent);
+  z-index:1000; transition:background .4s;
+}
+header.scrolled { background:rgba(5,5,5,.96); backdrop-filter:blur(14px); }
+.logo { font-family:'Oswald',sans-serif; font-size:18px; font-weight:700; letter-spacing:3px; text-transform:uppercase; }
+nav { display:flex; gap:32px; }
+nav a {
+  text-decoration:none; color:rgba(255,255,255,.75);
+  font-size:12px; font-weight:500; letter-spacing:1.5px; text-transform:uppercase;
+  transition:color .25s;
+}
+nav a:hover { color:var(--accent); }
+
+/* ── HERO ── */
+.hero {
+  height:100vh; position:relative;
+  display:flex; align-items:flex-end; overflow:hidden;
+}
+.hero::before {
+  content:""; position:absolute; inset:0;
+  background:url('https://wallpaperaccess.com/full/2296844.jpg') center/cover no-repeat;
+  animation:zoomOut 12s ease forwards;
+}
+@keyframes zoomOut { from{transform:scale(1.08);} to{transform:scale(1);} }
+.hero::after {
+  content:""; position:absolute; inset:0;
+  background:
+    linear-gradient(to top,  rgba(10,10,10,1) 0%, rgba(10,10,10,.45) 35%, transparent 70%),
+    linear-gradient(to right, rgba(0,0,0,.55) 0%, transparent 60%);
+}
+.hero-content {
+  position:relative; z-index:2; padding:0 52px 60px; max-width:600px;
+  opacity:0; transform:translateY(28px);
+  animation:fadeUp .9s .3s forwards;
+}
+@keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+.hero-tag {
+  display:inline-block; font-size:10px; font-weight:600; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent);
+  border-left:3px solid var(--accent); padding-left:10px; margin-bottom:14px;
+}
+.hero-content h1 {
+  font-family:'Oswald',sans-serif; font-size:clamp(36px,6vw,72px);
+  font-weight:700; line-height:1.02; text-transform:uppercase; letter-spacing:1px;
+  text-shadow:0 2px 20px rgba(0,0,0,.5); margin-bottom:14px;
+}
+.hero-content p { font-size:15px; font-weight:300; color:rgba(255,255,255,.75); line-height:1.6; }
+
+/* ── HOSPEDAGEM BLOCO ── */
+.hospedagem {
+  padding:100px 52px 60px; max-width:1200px; margin:0 auto;
+  display:flex; gap:60px; align-items:center; flex-wrap:wrap;
+}
+.hospedagem img {
+  width:460px; border-radius:20px; flex-shrink:0;
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+.hospedagem-text .section-label {
+  display:inline-block; font-size:10px; font-weight:600; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--accent);
+  border-left:3px solid var(--accent); padding-left:10px; margin-bottom:16px;
+}
+.hospedagem-text h2 {
+  font-family:'Oswald',sans-serif; font-size:clamp(24px,3vw,40px);
+  font-weight:600; text-transform:uppercase; letter-spacing:2px; margin-bottom:16px;
+}
+.hospedagem-text p {
+  font-size:15px; font-weight:300; color:rgba(255,255,255,.65);
+  line-height:1.8; margin-bottom:10px;
+}
+
+/* ── TIMELINE ── */
+.tl-section { padding:60px 52px 80px; max-width:1200px; margin:0 auto; }
+.tl-title {
+  font-family:'Oswald',sans-serif; font-size:clamp(20px,2.5vw,32px);
+  text-transform:uppercase; letter-spacing:2px; margin-bottom:60px;
+}
+.timeline { position:relative; }
+.timeline::before {
+  content:""; position:absolute; left:50%;
+  width:1px; height:100%; background:var(--border);
+}
+.timeline-item {
+  display:flex; justify-content:space-between; align-items:center;
+  gap:40px; margin:80px 0;
+}
+.timeline-item:nth-child(even) { flex-direction:row-reverse; }
+.timeline-content {
+  width:45%; padding:30px; border-radius:16px;
+  background:var(--surface); border:1px solid var(--border);
+  cursor:pointer; transition:.4s;
+}
+.timeline-content:hover,
+.timeline-content.active {
+  background:rgba(0,195,255,.06);
+  border-color:var(--accent);
+  box-shadow:0 0 30px rgba(0,195,255,.1);
+}
+.timeline-content h2 {
+  font-family:'Oswald',sans-serif; font-size:20px;
+  letter-spacing:1.5px; text-transform:uppercase; margin-bottom:12px;
+}
+.timeline-content p {
+  font-size:14px; font-weight:300; color:rgba(255,255,255,.65); line-height:1.75;
+}
+.tl-img { width:45%; border-radius:16px; overflow:hidden; aspect-ratio:16/10; }
+.tl-img img { width:100%; height:100%; object-fit:cover; border-radius:16px; display:block; transition:.5s; }
+.tl-img:hover img { transform:scale(1.04); }
+
+/* ── ENQUETE ── */
+.enquete-section {
+  padding:0 52px 100px; max-width:700px; margin:0 auto;
+}
+.enquete-box {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:20px; padding:40px;
+}
+.enquete-box h2 {
+  font-family:'Oswald',sans-serif; font-size:26px;
+  letter-spacing:2px; text-transform:uppercase; margin-bottom:24px;
+}
+.enquete-box p {
+  font-size:14px; font-weight:500; letter-spacing:1px;
+  text-transform:uppercase; color:rgba(255,255,255,.5);
+  margin:20px 0 10px;
+}
+.enquete-box label {
+  display:flex; align-items:center; gap:10px;
+  font-size:14px; font-weight:300; color:rgba(255,255,255,.75);
+  padding:8px 0; cursor:pointer;
+}
+.enquete-box input[type=radio] { accent-color:var(--accent); }
+.vote-btn {
+  margin-top:24px; padding:12px 32px;
+  background:var(--accent); color:#000;
+  font-family:'Barlow',sans-serif; font-size:12px;
+  font-weight:700; letter-spacing:1.5px; text-transform:uppercase;
+  border:none; border-radius:8px; cursor:pointer; transition:.25s;
+}
+.vote-btn:hover { background:#fff; }
+.vote-btn:active { transform:scale(.97); }
+
+/* ── FOOTER ── */
+footer {
+  text-align:center; padding:40px;
+  border-top:1px solid var(--border);
+  font-size:11px; letter-spacing:1.5px; text-transform:uppercase;
+  color:rgba(255,255,255,.25);
+}
+
+/* ── FADE ── */
+.fade { opacity:0; transform:translateY(40px); transition:.8s ease; }
+.fade.show { opacity:1; transform:translateY(0); }
+
+@media(max-width:768px){
+  header { padding:16px 20px; }
+  .hero-content, .hospedagem, .tl-section, .enquete-section { padding-left:20px; padding-right:20px; }
+  .hospedagem { flex-direction:column; }
+  .hospedagem img { width:100%; }
+  .timeline::before { left:0; }
+  .timeline-item,
+  .timeline-item:nth-child(even) { flex-direction:column; }
+  .timeline-content, .tl-img { width:100%; }
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="logo">CP Croácia</div>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="cultura.html">Cultura</a>
+    <a href="sede.html" class="active">Sede</a>
+    <a href="participações.html">Participações</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">Copa 2026</span>
+    <h1>Sede da Croácia</h1>
+    <p>Miami, nos Estados Unidos, como possível base da seleção croata na Copa do Mundo</p>
+  </div>
+</section>
+
+<!-- HOSPEDAGEM -->
+<div class="hospedagem fade">
+  <img src="https://s2-gq.glbimg.com/y2gCc47DonTdEJ2O-M839ek9vfc=/1200x/smart/filters:cover():strip_icc()/i.s3.glbimg.com/v1/AUTH_71a8fe14ac6d40bd993eb59f7203fe6f/internal_photos/bs/2022/k/A/tAwAkkTwmcg9fFc6DTEQ/estados-unidos-marsa-malaz-kempinski.jpg" alt="Hospedagem Miami">
+  <div class="hospedagem-text">
+    <span class="section-label">Hospedagem</span>
+    <h2>Base em Miami</h2>
+    <p>A Croácia pode se hospedar em Miami, nos Estados Unidos, durante a Copa do Mundo de 2026.</p>
+    <p>A cidade é uma possível base por sua estrutura moderna, clima favorável e excelente localização geográfica para os deslocamentos durante o torneio.</p>
+  </div>
+</div>
+
+<!-- TIMELINE MIAMI -->
+<div class="tl-section">
+  <div class="tl-title fade">Cultura de Miami</div>
+  <div class="timeline">
+
+    <div class="timeline-item fade">
+      <div class="timeline-content" onclick="this.classList.toggle('active')">
+        <h2>🌎 Diversidade</h2>
+        <p>A cultura de Miami é muito diversa e influenciada por vários países, principalmente da América Latina. A cidade tem grande presença de imigrantes de Cuba, Brasil, Venezuela e Colômbia, tornando a cultura muito rica e variada.</p>
+      </div>
+      <div class="tl-img">
+        <img src="https://wallpaperaccess.com/full/1098727.jpg" alt="Miami">
+      </div>
+    </div>
+
+    <div class="timeline-item fade">
+      <div class="timeline-content" onclick="this.classList.toggle('active')">
+        <h2>🎵 Música e Dança</h2>
+        <p>Miami possui cultura musical rica: salsa, reggaeton, hip-hop e música eletrônica convivem com o Miami Bass. A cidade sedia grandes festivais como o Ultra Music Festival e o Calle Ocho, que celebra a cultura latina nas ruas.</p>
+      </div>
+      <div class="tl-img">
+        <img src="https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,w_1000/crm/miamifl/IntercontinentalMiami-SalsaNights_92797F29-CD2D-30D3-0D052FC1029AAFC2_9a868278-dbab-3979-035359fa46c8e7e8.jpg" alt="Música Miami">
+      </div>
+    </div>
+
+    <div class="timeline-item fade">
+      <div class="timeline-content" onclick="this.classList.toggle('active')">
+        <h2>🍽️ Gastronomia</h2>
+        <p>A gastronomia de Miami é diversa e influenciada principalmente pela cultura latina e caribenha. Destacam-se a comida cubana de Little Havana e os frutos do mar frescos. A cidade oferece desde pratos simples até alta gastronomia.</p>
+      </div>
+      <div class="tl-img">
+        <img src="https://www.absolutviajes.com/wp-content/uploads/2015/03/comida-miami.jpg" alt="Gastronomia Miami">
+      </div>
+    </div>
+
+    <div class="timeline-item fade">
+      <div class="timeline-content" onclick="this.classList.toggle('active')">
+        <h2>🎨 Arte e Estilo</h2>
+        <p>Miami se destaca pela arte urbana, principalmente nos murais do Wynwood Walls. Recebe a Art Basel Miami Beach, uma das mais importantes feiras de arte contemporânea do mundo, além do icônico estilo Art Déco de Miami Beach.</p>
+      </div>
+      <div class="tl-img">
+        <img src="https://th.bing.com/th/id/R.06d32b61c0341e2180f4e7b5a12518f0?rik=UOUlsCEok8jNJA&riu=http%3a%2f%2fwww.memarquitetura.com%2fwp-content%2fuploads%2f2014%2f06%2f20140103_151912-1024x576.jpg&ehk=A%2b5HGbYCO2a%2bXfQENOMUXx59%2fA7j2YvCyHUmFCKmzl4%3d&risl=&pid=ImgRaw&r=0" alt="Arte Miami">
+      </div>
+    </div>
+
+    <div class="timeline-item fade">
+      <div class="timeline-content" onclick="this.classList.toggle('active')">
+        <h2>🌊 Estilo de Vida</h2>
+        <p>O estilo de vida em Miami é praiano, animado e multicultural. A cidade valoriza a vida ao ar livre: praias, esportes e South Beach como ponto de encontro. A vida noturna intensa e a forte influência latina completam o dia a dia.</p>
+      </div>
+      <div class="tl-img">
+        <img src="https://miamifwc26.com/wp-content/uploads/2024/01/south-beach.webp" alt="South Beach Miami">
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ENQUETE -->
+<div class="enquete-section fade">
+  <div class="enquete-box">
+    <h2>📊 Enquete</h2>
+
+    <p>Qual estilo de música você mais gosta?</p>
+    <label><input type="radio" name="musica" value="Salsa"> Salsa</label>
+    <label><input type="radio" name="musica" value="Reggaeton"> Reggaeton</label>
+    <label><input type="radio" name="musica" value="Hip-hop"> Hip-hop</label>
+    <label><input type="radio" name="musica" value="Eletrônica"> Eletrônica</label>
+
+    <p>Qual dança você prefere?</p>
+    <label><input type="radio" name="danca" value="Salsa"> Salsa</label>
+    <label><input type="radio" name="danca" value="Bachata"> Bachata</label>
+    <label><input type="radio" name="danca" value="Merengue"> Merengue</label>
+    <label><input type="radio" name="danca" value="Dança de rua"> Dança de rua</label>
+
+    <button class="vote-btn" onclick="votar()">Votar</button>
+    <p id="voto-msg" style="margin-top:14px;color:var(--accent);font-size:13px;min-height:20px;"></p>
+  </div>
+</div>
+
+<footer>© 2026 · Croácia na Copa do Mundo</footer>
+
+<script>
+function votar() {
+  const m = document.querySelector('input[name="musica"]:checked');
+  const d = document.querySelector('input[name="danca"]:checked');
+  if (!m || !d) {
+    document.getElementById('voto-msg').textContent = 'Por favor, responda todas as perguntas.';
+    document.getElementById('voto-msg').style.color = '#e03030';
+    return;
+  }
+  document.getElementById('voto-msg').style.color = 'var(--accent)';
+  document.getElementById('voto-msg').textContent = `✅ Voto registrado! Música: ${m.value} · Dança: ${d.value}`;
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.fade').forEach(el => observer.observe(el));
+
+window.addEventListener('scroll', () => {
+  document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 30);
+});
+</script>
+</body>
+</html>
